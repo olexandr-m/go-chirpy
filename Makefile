@@ -6,3 +6,5 @@ go:
 	go run .
 test:
 	go test ./...
+build:
+	go build -o out && ./out
