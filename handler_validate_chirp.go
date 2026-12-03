@@ -35,26 +35,6 @@ func handlerValidateChirp(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-func respondWithError(w http.ResponseWriter, code int, msg string) {
-	type errorResponse struct {
-		Error string `json:"error"`
-	}
-	respondWithJSON(w, code, errorResponse{
-		Error: msg,
-	})
-}
-
-func respondWithJSON(w http.ResponseWriter, code int, payload interface{}) {
-	w.Header().Set("Content-Type", "application/json")
-	dat, err := json.Marshal(payload)
-	if err != nil {
-		w.WriteHeader(500)
-		return
-	}
-	w.WriteHeader(code)
-	w.Write(dat)
-}
-
 func getCleanedBody(body string) string {
 	badWords := [3]string{"kerfuffle", "sharbert", "fornax"}
 

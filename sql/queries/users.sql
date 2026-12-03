@@ -10,3 +10,7 @@ VALUES
     )
 RETURNING
     *;
+
+-- name: DeleteUsers :exec
+DELETE FROM
+    users;
