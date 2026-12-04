@@ -12,3 +12,7 @@ up:
 	goose -dir sql/schema postgres 'postgres://olexandr:@localhost:5432/chirpy' up
 generate:
 	sqlc generate
+db-start:
+	brew services start postgresql@15
+db-stop:
+	brew services stop postgresql@15
